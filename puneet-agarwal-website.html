@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Puneet Agarwal | Corporate Trainer · Public Speaker · Founder</title>
+<meta name="description" content="Puneet Agarwal — Founder of SKAE, 1Dayers & GOD Space. 18+ years, 26,000+ lives transformed."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@1,400;1,600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════════════════ */
+:root{
+  --navy:#05122e; --blue:#1a3276; --blue-mid:#1e3fa0;
+  --orange:#e85d04; --orange-h:#c44b00;
+  --gold:#c9a84c; --white:#fff; --off:#f4f6fb;
+  --slate:#64748b; --text:#0d0d0d; --border:#e2e8f0;
+  --purple:#4c1d95; --teal:#0d9488;
+  --ff-d:'Playfair Display',Georgia,serif;
+  --ff-b:'Inter',system-ui,sans-serif;
+  --ff-q:'Cormorant Garamond',Georgia,serif;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  --tr:all .35s var(--ease);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff-b);color:var(--text);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+
+/* ═══════════════════════════════════════════════════════
+   NAVBAR — Premium white with PA monogram logo
+═══════════════════════════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:72px;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  box-shadow:0 2px 24px rgba(0,0,0,0.06);
+  transition:var(--tr);
+}
+#nav.scrolled{
+  background:rgba(255,255,255,0.99);
+  box-shadow:0 4px 32px rgba(0,0,0,0.1);
+}
+.nav-inner{
+  margin:0 auto;padding:0 2rem;
+  height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+/* Monogram logo */
+.nav-logo{
+  display:flex;align-items:center;gap:.75rem;
+  text-decoration:none;
+}
+.nav-monogram{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--blue-mid));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-b);font-size:.9rem;font-weight:900;
+  color:var(--white);letter-spacing:.02em;
+  box-shadow:0 4px 16px rgba(26,50,118,.25);
+  flex-shrink:0;
+}
+.nav-logo-text{
+  display:flex;flex-direction:column;line-height:1.1;
+}
+.nav-logo-name{
+  font-family:var(--ff-b);font-size:1rem;font-weight:700;
+  color:var(--navy);letter-spacing:.01em;
+}
+.nav-logo-title{
+  font-size:.65rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--slate);
+}
+/* Nav links */
+.nav-links{
+  display:flex;align-items:center;gap:.25rem;
+}
+.nav-links a{
+  padding:.5rem .9rem;
+  border-radius:6px;
+  font-size:.875rem;font-weight:500;
+  color:#334155;
+  transition:background .2s,color .2s;
+  white-space:nowrap;
+}
+.nav-links a:hover{background:rgba(26,50,118,.07);color:var(--blue)}
+.nav-links a.active{color:var(--blue);font-weight:600}
+/* Book Now CTA */
+.nav-cta-btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.65rem 1.5rem;
+  background:var(--blue);
+  color:var(--white)!important;
+  border-radius:50px;
+  font-size:.875rem;font-weight:600;
+  letter-spacing:.02em;
+  transition:var(--tr);
+  box-shadow:0 4px 16px rgba(26,50,118,.3);
+  margin-left:.5rem;
+}
+.nav-cta-btn:hover{background:var(--blue-mid);transform:translateY(-1px);box-shadow:0 8px 24px rgba(26,50,118,.35);background:var(--blue-mid)!important}
+.nav-cta-btn .arrow{font-size:.8rem;transition:transform .2s}
+.nav-cta-btn:hover .arrow{transform:translateX(3px)}
+/* Hamburger */
+.nav-ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border:none;background:none}
+.nav-ham span{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px;transition:var(--tr)}
+/* Mobile menu */
+.mob-menu{
+  display:none;position:fixed;inset:0;z-index:999;
+  background:var(--white);
+  flex-direction:column;align-items:center;justify-content:center;gap:1.75rem;
+}
+.mob-menu.open{display:flex}
+.mob-menu a{font-family:var(--ff-d);font-size:1.5rem;font-weight:700;color:var(--navy);transition:color .2s}
+.mob-menu a:hover{color:var(--orange)}
+.mob-close{position:absolute;top:1.5rem;right:1.5rem;font-size:1.8rem;cursor:pointer;border:none;background:none;color:var(--navy)}
+
+/* ═══════════════════════════════════════════════════════
+   HERO — Full viewport, light background, exact image layout
+═══════════════════════════════════════════════════════ */
+#hero{
+  min-height:100vh;
+  background:var(--off);
+  display:flex;align-items:center;
+  position:relative;
+  overflow:hidden;
+  padding-top:72px;
+}
+/* Subtle background mesh */
+.hero-mesh{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 60% at 70% 40%,rgba(26,50,118,.05) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%,rgba(232,93,4,.04) 0%,transparent 60%);
+}
+.hero-wrap{
+  margin:0 auto;padding:0 2rem;
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2rem;
+  align-items:center;
+  min-height:calc(100vh - 72px);
+}
+/* LEFT CONTENT */
+.hero-left{padding:3rem 0}
+.hero-role-pills{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(26,50,118,.07);
+  border:1px solid rgba(26,50,118,.12);
+  border-radius:50px;
+  padding:.35rem 1.1rem;
+  margin-bottom:2rem;
+}
+.hero-role-pills span{
+  font-size:.72rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--blue);
+}
+.hero-role-pills .dot{color:rgba(26,50,118,.3);font-size:.6rem}
+.hero-h1{
+  font-family:var(--ff-d);
+  font-size:clamp(2.2rem,4vw,4.0rem);
+  font-weight:900;line-height:1.08;
+  color:var(--navy);
+  margin-bottom:1.5rem;
+}
+.hero-h1 .c-blue{color:var(--blue)}
+.hero-h1 .c-orange{color:var(--orange)}
+.hero-sub{
+  font-size:1.05rem;color:#475569;
+  line-height:1.75;margin-bottom:2.25rem;
+  max-width:480px;
+}
+.hero-sub strong{color:var(--navy)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.85rem;margin-bottom:2.5rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.85rem 1.8rem;
+  border-radius:50px;
+  font-family:var(--ff-b);font-size:.9rem;font-weight:600;
+  cursor:pointer;transition:var(--tr);border:2px solid transparent;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--blue);color:var(--white);border-color:var(--blue)}
+.btn-primary:hover{background:var(--blue-mid);transform:translateY(-2px);box-shadow:0 10px 28px rgba(26,50,118,.35)}
+.btn-orange{background:var(--orange);color:var(--white);border-color:var(--orange)}
+.btn-orange:hover{background:var(--orange-h);transform:translateY(-2px);box-shadow:0 10px 28px rgba(232,93,4,.35)}
+.btn-ghost{background:transparent;color:var(--navy);border-color:rgba(0,0,0,.18)}
+.btn-ghost:hover{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.3)}
+.hero-tagline{
+  font-family:var(--ff-q);font-style:italic;
+  font-size:1.05rem;color:var(--slate);
+  border-left:3px solid var(--orange);
+  padding-left:.9rem;
+  line-height:1.5;
+}
+
+/* RIGHT — Photo panel */
+.hero-right{
+  display:flex;align-items:flex-end;justify-content:center;
+  height:100%;padding:2rem 0 0;
+}
+.hero-photo-panel{
+  position:relative;
+  width:100%;max-width:520px;
+}
+.hero-img-wrap{
+  width:100%;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,.14);
+  position:relative;
+  background:linear-gradient(135deg,#dbeafe,#eff6ff);
+  margin-bottom: 10px;
+  aspect-ratio:4/5;
+}
+.hero-img-wrap img{
+  width:100%;height:100%;object-fit:cover;object-position:top center;
+  display:block;
+}
+/* Name badge overlaid on photo bottom */
+.hero-name-badge{
+  position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border-radius:14px;
+  padding:1rem 1.25rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.hero-name-badge-left h3{
+  font-family:var(--ff-b);font-size:1.1rem;font-weight:700;color:var(--navy);
+}
+.hero-name-badge-left p{font-size:.78rem;color:var(--slate)}
+/* Floating stat card */
+.hero-stat-float{
+  position:absolute;
+  bottom:calc(1.5rem + 84px + 1rem);
+  right:-1.5rem;
+  background:var(--white);
+  border-radius:14px;
+  padding:1rem 1.4rem;
+  box-shadow:0 12px 40px rgba(0,0,0,.14);
+  display:flex;align-items:center;gap:.85rem;
+  min-width:180px;
+}
+.hero-stat-float .stat-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:rgba(26,50,118,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.hero-stat-float .stat-num{font-size:1.4rem;font-weight:900;color:var(--blue);line-height:1}
+.hero-stat-float .stat-label{font-size:.7rem;color:var(--slate);letter-spacing:.04em;text-transform:uppercase}
+/* Second float card top-left */
+.hero-stat-float2{
+  position:absolute;
+  top:2rem;left:-1.5rem;
+  background:var(--blue);
+  border-radius:14px;
+  padding:1rem 1.4rem;
+  box-shadow:0 12px 40px rgba(26,50,118,.35);
+  text-align:center;
+  min-width:120px;
+}
+.hero-stat-float2 .num2{font-size:1.6rem;font-weight:900;color:var(--white);line-height:1}
+.hero-stat-float2 .lab2{font-size:.68rem;color:rgba(255,255,255,.7);letter-spacing:.06em;text-transform:uppercase;margin-top:.2rem}
+
+/* ═══════════════════════════════════════════════════════
+   MARQUEE
+═══════════════════════════════════════════════════════ */
+#marquee{background:var(--blue);padding:.85rem 0;overflow:hidden}
+.mq-track{display:flex;animation:mq 30s linear infinite;white-space:nowrap}
+.mq-track:hover{animation-play-state:paused}
+.mq-item{
+  padding:0 2.5rem;font-size:.78rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.85);
+  display:inline-flex;align-items:center;gap:2.5rem;
+}
+.mq-item::after{content:'·';color:var(--orange);font-size:1.2rem}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════════════════════════════════════════════════
+   STATS
+═══════════════════════════════════════════════════════ */
+#stats{background:var(--border);padding:1.5rem 0;border-bottom:1px solid var(--border)}
+.stats-wrap{margin:0 auto;padding:0 2rem}
+.stats-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.stat-cell{
+  text-align:center;padding:2rem 1rem;
+  border-right:1px solid var(--border);
+  position:relative;
+}
+.stat-cell:last-child{border-right:none}
+.stat-cell::after{
+  content:'';display:block;width:28px;height:3px;
+  background:var(--orange);margin:.7rem auto 0;border-radius:2px;
+}
+.stat-n{
+  font-size:clamp(1rem,2vw,2rem);font-weight:900;
+  color:var(--blue);line-height:1;
+}
+.stat-l{font-size:.78rem;font-weight:500;color:var(--slate);margin-top:.35rem;line-height:1.3}
+
+/* ═══════════════════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════════════════ */
+#about{background:var(--off);padding:6rem 0}
+.about-wrap{margin:0 auto;padding:0 2rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-img-col{position:relative}
+.about-img-frame{
+  width:100%;aspect-ratio:4/4;border-radius:16px;overflow:hidden;
+  box-shadow:0 16px 48px rgba(0,0,0,.12);
+}
+.about-img-frame img{width:100%;height:100%;object-fit:cover;object-position:top}
+.about-badge{
+  position:absolute;bottom:-1rem;right:-1rem;
+  background:var(--orange);color:var(--white);
+  padding:1.2rem 1.6rem;border-radius:12px;
+  text-align:center;box-shadow:0 8px 28px rgba(232,93,4,.4);
+}
+.about-badge strong{display:block;font-size:1.9rem;font-weight:900;line-height:1}
+.about-badge span{font-size:.72rem;opacity:.85}
+.about-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);margin-bottom:.75rem}
+.about-title{font-family:var(--ff-d);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;color:var(--blue);margin-bottom:1.5rem;line-height:1.2}
+.about-story{display:flex;flex-direction:column;gap:1.25rem}
+.about-act{padding-left:1.1rem;border-left:3px solid var(--border);transition:border-color .3s}
+.about-act:hover{border-left-color:var(--orange)}
+.about-act-lbl{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:.35rem}
+.about-act p{color:var(--slate);line-height:1.75;font-size:.95rem}
+.about-quote{
+  margin-top:2rem;padding:1.5rem 2rem;
+  background:var(--blue);border-radius:10px;
+}
+.about-quote p{font-family:var(--ff-q);font-style:italic;font-size:1.2rem;color:rgba(255,255,255,.92);line-height:1.55}
+.about-quote cite{display:block;margin-top:.6rem;font-size:.8rem;font-style:normal;color:var(--gold);font-weight:500}
+
+/* ═══════════════════════════════════════════════════════
+   GEETA STRIP
+═══════════════════════════════════════════════════════ */
+#geeta{
+  background:linear-gradient(135deg,#8B5A00 0%,var(--orange) 45%,var(--gold) 100%);
+  padding:4.5rem 0;text-align:center;position:relative;overflow:hidden;
+}
+#geeta::before{
+  content:'ॐ';position:absolute;font-size:18rem;
+  color:rgba(255,255,255,.04);top:50%;left:50%;
+  transform:translate(-50%,-50%);pointer-events:none;font-family:serif;
+}
+.geeta-inner{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:0 2rem}
+.geeta-tag{
+  display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:50px;
+  padding:.3rem 1.1rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.75);margin-bottom:1.25rem;
+}
+.geeta-skt{font-size:clamp(1.5rem,3.5vw,2.5rem);font-weight:700;color:var(--white);margin-bottom:.75rem;line-height:1.4}
+.geeta-eng{font-family:var(--ff-q);font-style:italic;font-size:clamp(1rem,2vw,1.45rem);color:rgba(255,255,255,.9);margin-bottom:.4rem}
+.geeta-ref{font-size:.78rem;color:rgba(255,255,255,.55);letter-spacing:.05em;margin-bottom:1.25rem}
+.geeta-cap{font-size:.8rem;color:rgba(255,255,255,.45);font-style:italic}
+
+/* ═══════════════════════════════════════════════════════
+   BRANDS
+═══════════════════════════════════════════════════════ */
+#brands{padding:6rem 0;background:var(--white)}
+.section-wrap{margin:0 auto;padding:0 2rem}
+.sec-hd{text-align:center;margin-bottom:3.5rem}
+.sec-eye{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);margin-bottom:.65rem}
+.sec-title{font-family:var(--ff-d);font-size:clamp(1.9rem,3.5vw,3rem);font-weight:700;color:var(--blue);margin-bottom:.65rem;line-height:1.15}
+.sec-sub{font-size:1rem;color:var(--slate);max-width:480px;margin:0 auto;line-height:1.7}
+.brand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.brand-card{
+  border-radius:16px;overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,.07);
+  border:1px solid var(--border);
+  transition:var(--tr);cursor:default;
+}
+.brand-card:hover{transform:translateY(-8px);box-shadow:0 24px 56px rgba(0,0,0,.14)}
+.bc-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1rem}
+.bc-body{padding:0 2rem 2rem}
+.bc-desc{color:var(--slate);line-height:1.65;font-size:.9rem;margin-bottom:1.25rem}
+.bc-badge{display:inline-block;padding:.3rem .9rem;border-radius:50px;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.bc-cta{display:inline-flex;align-items:center;gap:.4rem;font-size:.83rem;font-weight:600;margin-top:.9rem;transition:gap .2s}
+.bc-cta:hover{gap:.8rem}
+/* skae */
+.b-skae .bc-head{background:linear-gradient(135deg,var(--blue),var(--blue-mid));color:var(--white)}
+.b-skae .bc-icon{background:rgba(255,255,255,.15)}
+.b-skae .bc-full{color:rgba(255,255,255,.6)}
+.b-skae .bc-badge{background:rgba(232,93,4,.12);color:var(--orange)}
+.b-skae .bc-cta{color:var(--blue)}
+.bc-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding-top:8px ;
+    padding-bottom:8px ;
+}
+
+.bc-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+}
+
+.bc-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* keeps logo proportions */
+}
+
+.bc-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: #f68c0b;
+    letter-spacing: 1px;
+}
+
+.bc-full {
+    font-size: 14px;
+    color: #c1c1c1;
+    max-width: 300px;
+}
+/* 1dayers */
+.b-1d .bc-head{background:linear-gradient(135deg,#1a2744,#0d1b36);color:var(--white)}
+.b-1d .bc-icon{background:rgba(201,168,76,.2)}
+.b-1d .bc-full{color:rgba(255,255,255,.55)}
+.b-1d .bc-badge{background:rgba(201,168,76,.15);color:var(--gold)}
+.b-1d .bc-cta{color:#1a2744}
+/* god */
+.b-god .bc-head{background:linear-gradient(135deg,var(--purple),#2d1b69);color:var(--white)}
+.b-god .bc-icon{background:rgba(13,148,136,.25)}
+.b-god .bc-full{color:rgba(255,255,255,.55)}
+.b-god .bc-badge{background:rgba(13,148,136,.15);color:var(--teal)}
+.b-god .bc-cta{color:var(--purple)}
+
+/* ═══════════════════════════════════════════════════════
+   TRAINING
+═══════════════════════════════════════════════════════ */
+#training{background:var(--navy);padding:6rem 0;color:var(--white)}
+#training .sec-eye{color:var(--gold)}
+#training .sec-title{color:var(--white)}
+#training .sec-sub{color:rgba(255,255,255,.5)}
+.topics-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:1px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.06);border-radius:12px;overflow:hidden;margin-bottom:4rem;
+}
+.topic-item{
+  background:var(--navy);padding:1.3rem 1.4rem;
+  display:flex;align-items:center;gap:.8rem;transition:background .25s;
+}
+.topic-item:hover{background:rgba(26,50,118,.5)}
+.ti-icon{
+  font-size:1.3rem;width:38px;height:38px;
+  background:rgba(232,93,4,.12);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ti-name{font-size:.88rem;font-weight:500;color:rgba(255,255,255,.82)}
+.why-hd{text-align:center;margin-bottom:2.5rem}
+.why-hd h3{font-family:var(--ff-d);font-size:1.75rem;color:var(--white)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.why-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;padding:1.75rem;text-align:center;transition:var(--tr);
+}
+.why-card:hover{background:rgba(232,93,4,.08);border-color:rgba(232,93,4,.3);transform:translateY(-4px)}
+.why-ico{
+  font-size:1.8rem;width:56px;height:56px;
+  background:rgba(232,93,4,.12);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1rem;transition:background .25s;
+}
+.why-card:hover .why-ico{background:rgba(232,93,4,.22)}
+.why-card h4{font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.45rem}
+.why-card p{font-size:.82rem;color:rgba(255,255,255,.48);line-height:1.55}
+
+/* ═══════════════════════════════════════════════════════
+   SPEAKING
+═══════════════════════════════════════════════════════ */
+#speaking{background:var(--off);padding:6rem 0}
+.speaking-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.spk-card{
+  background:var(--white);border:1px solid var(--border);border-radius:12px;
+  padding:2rem;transition:var(--tr);position:relative;overflow:hidden;
+}
+.spk-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--orange),var(--gold));
+  transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease);
+}
+.spk-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,.1)}
+.spk-card:hover::after{transform:scaleX(1)}
+.spk-n{font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--orange);margin-bottom:.85rem}
+.spk-card h3{font-family:var(--ff-d);font-size:1.15rem;font-weight:700;color:var(--blue);margin-bottom:.5rem}
+.spk-card p{font-size:.85rem;color:var(--slate);line-height:1.6}
+
+/* ═══════════════════════════════════════════════════════
+   AWARDS
+═══════════════════════════════════════════════════════ */
+#awards{background:var(--white);padding:6rem 0}
+.awards-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.timeline{position:relative;padding-left:2.25rem}
+.timeline::before{
+  content:'';position:absolute;left:10px;top:0;bottom:0;
+  width:2px;background:linear-gradient(to bottom,var(--orange),var(--gold),var(--blue));
+}
+.tl-item{position:relative;margin-bottom:2.25rem;padding-left:2rem}
+.tl-item:last-child{margin-bottom:0}
+.tl-dot{
+  position:absolute;left:-2.3rem;top:.25rem;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--gold);border:3px solid var(--white);
+  box-shadow:0 0 0 2px var(--gold);
+}
+.tl-award{font-family:var(--ff-d);font-size:1.1rem;font-weight:700;color:var(--blue);margin-bottom:.25rem}
+.tl-org{font-size:.83rem;color:var(--slate);font-weight:500}
+.tl-tag{
+  display:inline-block;margin-top:.45rem;padding:.18rem .7rem;border-radius:50px;
+  font-size:.68rem;font-weight:700;letter-spacing:.05em;
+  background:rgba(201,168,76,.12);color:#8B6914;
+}
+.awards-right{display:flex;flex-direction:column;gap:1.5rem}
+.award-hl{
+  background:linear-gradient(135deg,var(--blue),var(--blue-mid));color:var(--white);
+  border-radius:14px;padding:2.5rem;text-align:center;
+}
+.award-hl .big-n{font-size:4.5rem;font-weight:900;color:var(--gold);line-height:1;margin-bottom:.2rem}
+.award-hl h3{font-family:var(--ff-d);font-size:1.3rem;margin-bottom:.5rem}
+.award-hl p{color:rgba(255,255,255,.6);font-size:.88rem}
+.rec-pill{
+  display:flex;align-items:center;gap:1rem;
+  background:var(--off);border-radius:10px;padding:1rem 1.4rem;border:1px solid var(--border);
+}
+.rec-pill .pi{font-size:1.4rem}
+.rec-pill p{font-size:.9rem;font-weight:600;color:var(--blue)}
+.rec-pill span{font-size:.76rem;color:var(--slate)}
+
+/* Gallery row */
+#gallery{background:var(--off);padding:6rem 0}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:auto auto;
+  gap:1rem;
+}
+.gal-img{border-radius:12px;overflow:hidden;transition:var(--tr)}
+.gal-img:hover{transform:scale(1.02);box-shadow:0 12px 40px rgba(0,0,0,.15)}
+.gal-img img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-img.tall{grid-row:span 2}
+.gal-img.wide{grid-column:span 2}
+.gal-img-inner{width:100%;height:220px;background:var(--border);position:relative;overflow:hidden}
+.gal-img.tall .gal-img-inner{height:459px}
+.gal-img.wide .gal-img-inner{height:220px}
+.gal-img-inner img{width:100%;height:100%;object-fit:cover;object-position:center}
+.gal-label{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:.6rem 1rem;
+  background:linear-gradient(transparent,rgba(0,0,0,.6));
+  color:var(--white);font-size:.75rem;font-weight:600;letter-spacing:.05em;
+}
+
+/* ═══════════════════════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════════════════════ */
+#testimonials{background:var(--navy);padding:6rem 0;color:var(--white)}
+#testimonials .sec-eye{color:var(--gold)}
+#testimonials .sec-title{color:var(--white)}
+.testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.testi-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-radius:14px;padding:2.25rem;transition:var(--tr);
+}
+.testi-card:hover{background:rgba(255,255,255,.08);border-color:rgba(201,168,76,.3)}
+.testi-qm{font-size:3.5rem;color:var(--orange);line-height:.8;font-family:Georgia,serif;margin-bottom:.9rem;opacity:.7}
+.testi-txt{color:rgba(255,255,255,.8);line-height:1.75;font-size:.93rem;margin-bottom:1.4rem}
+.testi-author{
+  display:flex;align-items:center;gap:.9rem;
+  padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.08);
+}
+.testi-av{
+  width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:700;flex-shrink:0;
+}
+.testi-name{font-size:.93rem;font-weight:700;color:var(--white)}
+.testi-role{font-size:.75rem;color:rgba(255,255,255,.42)}
+.testi-stars{color:var(--gold);font-size:.88rem;margin-left:auto}
+
+/* ═══════════════════════════════════════════════════════
+   BOOKING
+═══════════════════════════════════════════════════════ */
+#booking{
+  background:linear-gradient(135deg,var(--blue) 0%,var(--navy) 100%);
+  color:var(--white);padding:6rem 0;text-align:center;
+}
+.booking-inner{max-width:700px;margin:0 auto;padding:0 2rem}
+.booking-inner .sec-eye{color:var(--gold)}
+.booking-inner .sec-title{color:var(--white);margin:.7rem 0 .7rem}
+.booking-inner .sec-sub{color:rgba(255,255,255,.55);margin-bottom:2.25rem}
+.bk-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-bottom:2.5rem}
+.bk-pill{
+  padding:.55rem 1.35rem;border-radius:50px;
+  border:1.5px solid rgba(255,255,255,.22);color:rgba(255,255,255,.7);
+  font-size:.83rem;font-weight:500;transition:var(--tr);cursor:pointer;
+}
+.bk-pill:hover{border-color:var(--orange);color:var(--orange);background:rgba(232,93,4,.08)}
+.bk-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem}
+
+/* ═══════════════════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════════════════ */
+#contact{background:var(--off);padding:6rem 0}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start}
+.contact-lbl{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:.65rem}
+.contact-title{font-family:var(--ff-d);font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:700;color:var(--blue);margin-bottom:1rem;line-height:1.2}
+.contact-desc{color:var(--slate);line-height:1.75;margin-bottom:2rem;font-size:.95rem}
+.cd-list{display:flex;flex-direction:column;gap:1.1rem}
+.cd-item{display:flex;align-items:center;gap:.9rem}
+.cd-ico{
+  width:44px;height:44px;border-radius:10px;background:var(--blue);
+  color:var(--white);display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.cd-item label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:.15rem}
+.cd-item a,.cd-item span{font-size:.92rem;font-weight:600;color:var(--blue);transition:color .2s}
+.cd-item a:hover{color:var(--orange)}
+.soc-row{display:flex;gap:.65rem;margin-top:1.75rem;flex-wrap:wrap}
+.soc-btn{
+  padding:.55rem 1.1rem;border:1.5px solid var(--border);border-radius:6px;
+  font-size:.78rem;font-weight:600;color:var(--blue);
+  display:flex;align-items:center;gap:.35rem;transition:var(--tr);
+}
+.soc-btn:hover{border-color:var(--blue);background:var(--blue);color:var(--white);transform:translateY(-2px)}
+.form-card{
+  background:var(--white);border-radius:16px;padding:2.5rem;
+  box-shadow:0 8px 48px rgba(0,0,0,.08);border:1px solid var(--border);
+}
+.form-card h3{font-family:var(--ff-d);font-size:1.35rem;color:var(--blue);margin-bottom:1.5rem}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{margin-bottom:.9rem}
+.fg label{display:block;font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);margin-bottom:.35rem}
+.fg input,.fg select,.fg textarea{
+  width:100%;padding:.72rem 1rem;
+  border:1.5px solid var(--border);border-radius:8px;
+  font-family:var(--ff-b);font-size:.9rem;color:var(--text);background:var(--white);
+  transition:border-color .25s,box-shadow .25s;outline:none;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,50,118,.1)}
+.fg textarea{resize:vertical;min-height:95px}
+.form-submit{width:100%;padding:1rem;font-size:.95rem;border-radius:50px;border:none;cursor:pointer}
+
+/* ═══════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════ */
+#footer{background:var(--navy);color:var(--white);padding:4rem 0 2rem;border-top:3px solid var(--orange)}
+.footer-wrap{margin:0 auto;padding:0 2rem}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:2rem}
+.f-logo{font-family:var(--ff-d);font-size:1.35rem;font-weight:700;color:var(--white);margin-bottom:.9rem}
+.f-logo span{color:var(--orange)}
+.f-desc{color:rgba(255,255,255,.42);font-size:.86rem;line-height:1.65;margin-bottom:1.25rem}
+.f-pills{display:flex;gap:.65rem;flex-wrap:wrap}
+.f-pill{
+  padding:.3rem .85rem;border-radius:50px;border:1px solid rgba(255,255,255,.14);
+  color:rgba(255,255,255,.5);font-size:.7rem;font-weight:700;letter-spacing:.05em;transition:var(--tr);
+}
+.f-pill:hover{border-color:var(--orange);color:var(--orange)}
+.fc h4{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1.1rem}
+.fc ul{display:flex;flex-direction:column;gap:.6rem}
+.fc ul li a{color:rgba(255,255,255,.55);font-size:.86rem;transition:color .2s}
+.fc ul li a:hover{color:var(--orange)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+.footer-bottom p{font-size:.78rem;color:rgba(255,255,255,.28)}
+.footer-bottom p strong{color:rgba(255,255,255,.45)}
+.f-tagline{font-size:.76rem;color:rgba(255,255,255,.22);font-style:italic}
+
+/* WhatsApp float */
+.wa-float{
+  position:fixed;bottom:1.75rem;right:1.75rem;z-index:900;
+  width:56px;height:56px;background:#25D366;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 32px rgba(37,211,102,.45);transition:var(--tr);
+}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 12px 40px rgba(37,211,102,.6)}
+.wa-float svg{width:28px;height:28px;fill:white}
+.wa-pulse{
+  position:absolute;top:0;right:0;width:14px;height:14px;
+  background:var(--orange);border-radius:50%;border:2px solid white;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.7}}
+
+/* Fade-up animation */
+.fu{opacity:0;transform:translateY(28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.fu.vis{opacity:1;transform:translateY(0)}
+.fu:nth-child(2){transition-delay:.08s}
+.fu:nth-child(3){transition-delay:.16s}
+.fu:nth-child(4){transition-delay:.24s}
+.fu:nth-child(5){transition-delay:.32s}
+.fu:nth-child(6){transition-delay:.40s}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+@media(max-width:1024px){
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+  .stat-cell:nth-child(3){border-right:none}
+  .stat-cell:nth-child(n+4){border-top:1px solid var(--border)}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .hero-wrap{grid-template-columns:1fr;min-height:auto}
+  .hero-right{display:none}
+  .hero-left{padding:5rem 0 3rem}
+  .brand-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .speaking-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .about-img-col{display:none}
+  .awards-grid{grid-template-columns:1fr}
+  .awards-right{display:none}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .nav-cta-btn{display:none}
+  .nav-ham{display:flex}
+}
+@media(max-width:600px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-cell:nth-child(2n){border-right:none}
+  .stat-cell:nth-child(n+3){border-top:1px solid var(--border)}
+  .topics-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr}
+  .speaking-grid{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column}
+  .hero-btns .btn{justify-content:center}
+  .form-row2{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .gal-img.tall{grid-row:span 1}
+  .gal-img.wide{grid-column:span 1}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+  NAVBAR
+════════════════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-monogram">PA</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Puneet Agarwal</span>
+        <span class="nav-logo-title">Founder · Trainer · Speaker</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#brands">Brands</a>
+      <a href="#training">Training</a>
+      <a href="#speaking">Speaking</a>
+      <a href="#awards">Recognition</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta-btn">Book Now <span class="arrow">→</span></a>
+    <button class="nav-ham" onclick="document.getElementById('mobMenu').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div id="mobMenu" class="mob-menu">
+  <button class="mob-close" onclick="document.getElementById('mobMenu').classList.remove('open')">✕</button>
+  <a href="#about" onclick="document.getElementById('mobMenu').classList.remove('open')">About</a>
+  <a href="#brands" onclick="document.getElementById('mobMenu').classList.remove('open')">Brands</a>
+  <a href="#training" onclick="document.getElementById('mobMenu').classList.remove('open')">Training</a>
+  <a href="#speaking" onclick="document.getElementById('mobMenu').classList.remove('open')">Speaking</a>
+  <a href="#awards" onclick="document.getElementById('mobMenu').classList.remove('open')">Recognition</a>
+  <a href="#contact" onclick="document.getElementById('mobMenu').classList.remove('open')">Book a Session</a>
+</div>
+
+<!-- ════════════════════════════════════════════
+  HERO — Full viewport, exact screenshot layout
+════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-wrap">
+    <!-- LEFT -->
+    <div class="hero-left">
+      <div class="hero-role-pills">
+        <span>Founder</span><span class="dot">·</span>
+        <span>Trainer</span><span class="dot">·</span>
+        <span>Speaker</span>
+      </div>
+      <h1 class="hero-h1">
+        Building Better<br>
+        <span class="c-blue">Communicators,</span><br>
+        Stronger <span class="c-orange">Leaders</span> &amp;<br>
+        More Successful<br>Organizations
+      </h1>
+      <p class="hero-sub">
+        Founder of <strong>SKAE</strong>, <strong>1Dayers</strong> &amp; <strong>Godspace</strong>.
+        18+ years training thousands of professionals, leaders and entrepreneurs.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Book a Training &nbsp;→</a>
+        <a href="#contact" class="btn btn-orange">Invite as Speaker &nbsp;🎤</a>
+        <a href="#about"   class="btn btn-ghost">▶&nbsp; Watch Profile</a>
+      </div>
+      <div class="hero-tagline">"Empowering People. Transforming Organizations. Inspiring Growth."</div>
+    </div>
+
+    <!-- RIGHT — Photo with overlay badges -->
+    <div class="hero-right">
+      <div class="hero-photo-panel">
+        <!-- Top-left floating badge -->
+        
+        <!-- Main photo -->
+        <div class="hero-img-wrap">
+          <img src="./assets/puneetHomepage.jpeg"
+               alt="Puneet Agarwal — Corporate Trainer & Public Speaker"
+               loading="eager"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#1a3276,#05122e)'"/>
+          <!-- Name overlay badge -->
+          <div class="hero-name-badge">
+            <div class="hero-name-badge-left">
+              <h3>Puneet Agarwal</h3>
+              <p>Founder · Corporate Trainer · Speaker</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-stat-float2">
+          <div class="num2">18+</div>
+          <div class="lab2">Years Exp.</div>
+        </div>
+        <!-- Bottom-right stat float -->
+        <div class="hero-stat-float">
+          <div class="stat-icon">👥</div>
+          <div>
+            <div class="stat-num" id="heroCounter">30,000+</div>
+            <div class="stat-label">People Trained</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+  MARQUEE
+════════════════════════════════════════════ -->
+<div id="marquee" role="marquee">
+  <div class="mq-track">
+    <span class="mq-item">18+ Years of Experience</span>
+    <span class="mq-item">30,000+ People Trained</span>
+    <span class="mq-item">Gorakhpur to Global</span>
+    <span class="mq-item">Communication is Power</span>
+    <span class="mq-item">2,900+ Training Sessions</span>
+    <span class="mq-item">Bhagavad Geeta Wisdom</span>
+    <span class="mq-item">3 Successful Brands</span>
+    <span class="mq-item">8,000+ Job Seekers Helped</span>
+    <span class="mq-item">18+ Years of Experience</span>
+    <span class="mq-item">30,000+ People Trained</span>
+    <span class="mq-item">Gorakhpur to Global</span>
+    <span class="mq-item">Communication is Power</span>
+    <span class="mq-item">2,900+ Training Sessions</span>
+    <span class="mq-item">Bhagavad Geeta Wisdom</span>
+    <span class="mq-item">3 Successful Brands</span>
+    <span class="mq-item">8,000+ Job Seekers Helped</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+  STATS
+════════════════════════════════════════════ -->
+<section id="stats">
+  <div class="stats-wrap">
+    <div class="stats-grid">
+      <div class="stat-cell fu"><div class="stat-n" data-target="18" data-suffix="+">18+</div><div class="stat-l">Years of<br>Experience</div></div>
+      <div class="stat-cell fu"><div class="stat-n" data-target="30000" data-suffix="+">30000+</div><div class="stat-l">People<br>Trained</div></div>
+      <div class="stat-cell fu"><div class="stat-n" data-target="2900" data-suffix="+">2900+</div><div class="stat-l">Training<br>Sessions</div></div>
+      <div class="stat-cell fu"><div class="stat-n" data-target="8000" data-suffix="+">8000+</div><div class="stat-l">Job Seekers<br>Helped</div></div>
+      <div class="stat-cell fu"><div class="stat-n" data-target="10000" data-suffix="+">10000+</div><div class="stat-l">Professionals<br>Supported</div></div>
+      <div class="stat-cell fu"><div class="stat-n" data-target="3" data-suffix="">3</div><div class="stat-l">Successful<br>Brands Founded</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+  ABOUT
+════════════════════════════════════════════ -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-grid">
+      <div class="about-img-col fu">
+        <div class="about-img-frame">
+          <img src="./assets//aboutus.jpeg"
+               alt="Puneet Agarwal on stage"
+               onerror="this.style.display='none'"/>
+        </div>
+        
+      </div>
+      <div>
+        <div class="about-eyebrow">The Story</div>
+        <h2 class="about-title">From a Shy Speaker to a Founder, Trainer and Public Orator</h2>
+        <div class="about-story">
+          <div class="about-act fu">
+            <div class="about-act-lbl">Origin</div>
+            <p>From a Hindi-medium classroom in Gorakhpur, Puneet Agarwal discovered early that words — spoken with clarity and confidence — could change destinies.</p>
+          </div>
+          <div class="about-act fu">
+            <div class="about-act-lbl">Mission</div>
+            <p>Over 18 years, he built institutions, trained armies of learners, and shaped a philosophy rooted in the timeless wisdom of the Bhagavad Geeta — act with excellence, lead with purpose, grow without ego.</p>
+          </div>
+          <div class="about-act fu">
+            <div class="about-act-lbl">Vision</div>
+            <p>Through SKAE, 1Dayers, and GOD Space, Puneet is taking that mission global — building platforms that democratize communication, confidence, and leadership for millions.</p>
+          </div>
+        </div>
+        <div class="about-quote fu">
+          <p>"The greatest investment you will ever make is in your ability to communicate."</p>
+          <cite>— Puneet Agarwal</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ════════════════════════════════════════════
+  BRANDS
+════════════════════════════════════════════ -->
+<section id="brands">
+  <div class="section-wrap">
+    <div class="sec-hd">
+      <div class="sec-eye">The Ecosystem He Built</div>
+      <h2 class="sec-title">Three Platforms. One Mission.</h2>
+      <p class="sec-sub">Empowerment at scale — from spoken English to government exams to global discussions.</p>
+    </div>
+    <div class="brand-grid">
+      <div class="brand-card b-skae fu">
+        <div class="bc-head">
+              <div class="bc-logo">
+                  <img src="./assets/skae.jpeg" alt="SKAE Logo">
+              </div>
+              <div class="bc-name">SKAE</div>
+              <div class="bc-full">Shree Krishna Academy for Empowerment</div>
+          </div>
+        <div class="bc-body">
+          <p class="bc-desc">India's trusted institute for Spoken English, Personality Development, Public Speaking, and Employability Training. Founded in 2008, SKAE has transformed thousands in Gorakhpur and beyond.</p>
+          <span class="bc-badge">18+ Years · 26,000+ Learners</span><br>
+          <a href="#" class="bc-cta">Explore SKAE →</a>
+        </div>
+      </div>
+      <div class="brand-card b-1d fu">
+       
+        <div class="bc-head">
+              <div class="bc-logo">
+                  <img src="./assets/1dayers.png" alt="1dayers Logo">
+              </div>
+              <div class="bc-name">1Dayers</div>
+              <div class="bc-full">Government Exam Preparation Platform</div>
+          </div>
+        <div class="bc-body">
+          <p class="bc-desc">India's focused government exam preparation platform covering SSC, Banking, and Railway exams. Built for aspirants who want structured, high-quality preparation with real exam simulations.</p>
+          <span class="bc-badge">SSC · Banking · Railway</span><br>
+          <a href="#" class="bc-cta">Explore 1Dayers →</a>
+        </div>
+      </div>
+      <div class="brand-card b-god fu">
+        
+        <div class="bc-head">
+              <div class="bc-logo">
+                  <img src="./assets/god.PNG" alt="god Logo">
+              </div>
+              <div class="bc-name">GOD Space</div>
+              <div class="bc-full">Global Online Discussion Platform</div>
+          </div>
+        <div class="bc-body">
+          <p class="bc-desc">A live group discussion platform where learners worldwide practice English, build speaking confidence, and develop leadership through real conversations — not recorded lectures. godspace.co</p>
+          <span class="bc-badge">Live · Global · Transformative</span><br>
+          <a href="https://godspace.co" class="bc-cta" target="_blank">Visit GOD Space →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+  TRAINING
+════════════════════════════════════════════ -->
+<section id="training">
+  <div class="section-wrap">
+    <div class="sec-hd">
+      <div class="sec-eye">Corporate Training</div>
+      <h2 class="sec-title">Training That Moves<br>People & Organizations</h2>
+      <p class="sec-sub">Not just workshops — mindset shifts that last. 14 training specializations.</p>
+    </div>
+    <div class="topics-grid">
+      <div class="topic-item fu"><div class="ti-icon">🎯</div><div class="ti-name">Leadership Development</div></div>
+      <div class="topic-item fu"><div class="ti-icon">🗣️</div><div class="ti-name">Communication Skills</div></div>
+      <div class="topic-item fu"><div class="ti-icon">💼</div><div class="ti-name">Sales Excellence</div></div>
+      <div class="topic-item fu"><div class="ti-icon">🌟</div><div class="ti-name">Customer Service</div></div>
+      <div class="topic-item fu"><div class="ti-icon">🎙️</div><div class="ti-name">Public Speaking</div></div>
+      <div class="topic-item fu"><div class="ti-icon">📊</div><div class="ti-name">Presentation Skills</div></div>
+      <div class="topic-item fu"><div class="ti-icon">🤝</div><div class="ti-name">Team Building</div></div>
+      <div class="topic-item fu"><div class="ti-icon">🔥</div><div class="ti-name">Employee Engagement</div></div>
+      <div class="topic-item fu"><div class="ti-icon">👤</div><div class="ti-name">Personality Development</div></div>
+      <div class="topic-item fu"><div class="ti-icon">💪</div><div class="ti-name">Motivation & Mindset</div></div>
+      <div class="topic-item fu"><div class="ti-icon">🏫</div><div class="ti-name">Train the Trainer</div></div>
+      <div class="topic-item fu"><div class="ti-icon">🎓</div><div class="ti-name">Interview Skills</div></div>
+      <div class="topic-item fu"><div class="ti-icon">🤖</div><div class="ti-name">AI for Productivity</div></div>
+      <div class="topic-item fu"><div class="ti-icon">📧</div><div class="ti-name">Business Communication</div></div>
+    </div>
+    <div style="margin-top:4rem">
+      <div class="why-hd">
+        <div class="sec-eye" style="margin-bottom:.5rem">Why Organizations Choose Puneet</div>
+        <h3>What Makes the Difference</h3>
+      </div>
+      <div class="why-grid">
+        <div class="why-card fu"><div class="why-ico">⚡</div><h4>High Energy Sessions</h4><p>Every session is a live performance — high energy, full engagement, zero dull moments.</p></div>
+        <div class="why-card fu"><div class="why-ico">🔧</div><h4>Practical & Applicable</h4><p>Participants leave with tools they can implement on Day 1 — not just theory to forget.</p></div>
+        <div class="why-card fu"><div class="why-ico">📖</div><h4>Real-Life Examples</h4><p>18 years of real training stories and corporate case studies make every point land.</p></div>
+        <div class="why-card fu"><div class="why-ico">🎭</div><h4>Interactive Workshops</h4><p>Role plays, group activities, live speaking practice — no passive observers here.</p></div>
+        <div class="why-card fu"><div class="why-ico">🚀</div><h4>Immediate Implementation</h4><p>30-day follow-up frameworks ensure learning converts to measurable behavior change.</p></div>
+        <div class="why-card fu"><div class="why-ico">📈</div><h4>Measurable Outcomes</h4><p>Pre/post assessments and performance metrics track the real ROI of every training.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+  SPEAKING
+════════════════════════════════════════════ -->
+<section id="speaking">
+  <div class="section-wrap">
+    <div class="sec-hd">
+      <div class="sec-eye">Keynote Speaking</div>
+      <h2 class="sec-title">From the Stage to<br>Your Organization</h2>
+      <p class="sec-sub">Nine signature keynotes — each built to shift how your audience thinks, communicates, and leads.</p>
+    </div>
+    <div class="speaking-grid">
+      <div class="spk-card fu"><div class="spk-n">01</div><h3>Leadership</h3><p>From follower to leader — the mindset shift that separates managers who command from leaders who inspire.</p></div>
+      <div class="spk-card fu"><div class="spk-n">02</div><h3>Communication Mastery</h3><p>Words that persuade, inspire, and lead. The science and art of speaking with authority and impact.</p></div>
+      <div class="spk-card fu"><div class="spk-n">03</div><h3>Growth Mindset</h3><p>Turning obstacles into opportunities — the psychology of high performers and how to build that mindset.</p></div>
+      <div class="spk-card fu"><div class="spk-n">04</div><h3>Emotional Intelligence</h3><p>Lead people, not just processes. Understanding EQ and how it drives better decisions and culture.</p></div>
+      <div class="spk-card fu"><div class="spk-n">05</div><h3>Team Building</h3><p>Creating cultures of trust, accountability, and collaboration — from individual contributors to high-performing teams.</p></div>
+      <div class="spk-card fu"><div class="spk-n">06</div><h3>Entrepreneurship</h3><p>The raw, honest journey from idea to institution. What they don't teach in business school.</p></div>
+      <div class="spk-card fu"><div class="spk-n">07</div><h3>Customer Experience</h3><p>How service becomes your strongest brand asset — building a culture that delivers it consistently.</p></div>
+      <div class="spk-card fu"><div class="spk-n">08</div><h3>Personal Excellence</h3><p>Your best self is your business strategy. A framework for continuous growth in habits and identity.</p></div>
+      <div class="spk-card fu"><div class="spk-n">09</div><h3>Future Skills & AI</h3><p>Staying relevant in the age of automation — the human skills AI cannot replace, and how to build them.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+  AWARDS
+════════════════════════════════════════════ -->
+<section id="awards">
+  <div class="section-wrap">
+    <div class="sec-hd">
+      <div class="sec-eye">Recognition</div>
+      <h2 class="sec-title">Recognized Across Sectors</h2>
+      <p class="sec-sub">National media, civic leadership, and professional excellence — recognition that spans industries.</p>
+    </div>
+    <div class="awards-grid">
+      <div class="timeline">
+        <div class="tl-item fu"><div class="tl-dot"></div><div class="tl-award">Aspiring Youth of India</div><div class="tl-org">India Today — National Media Recognition</div><span class="tl-tag">Media & Press</span></div>
+        <div class="tl-item fu"><div class="tl-dot"></div><div class="tl-award">Outstanding Franchise Award</div><div class="tl-org">National Franchise Excellence Program</div><span class="tl-tag">Business Excellence</span></div>
+        <div class="tl-item fu"><div class="tl-dot"></div><div class="tl-award">Outstanding President</div><div class="tl-org">JCI India — Junior Chamber International</div><span class="tl-tag">Leadership Award</span></div>
+        <div class="tl-item fu"><div class="tl-dot"></div><div class="tl-award">President</div><div class="tl-org">Coaching Association of Gorakhpur</div><span class="tl-tag">Professional Leadership</span></div>
+        <div class="tl-item fu"><div class="tl-dot"></div><div class="tl-award">President</div><div class="tl-org">Eco Warrior Initiative</div><span class="tl-tag">Community Impact</span></div>
+        <div class="tl-item fu"><div class="tl-dot"></div><div class="tl-award">Secretary</div><div class="tl-org">Govats Gaushala</div><span class="tl-tag">Social Contribution</span></div>
+      </div>
+      <div class="awards-right">
+        <div class="award-hl">
+          <div class="big-n">6+</div>
+          <h3>Major Awards &<br>Leadership Roles</h3>
+          <p>Spanning national media, JCI India, coaching associations, and civic organizations</p>
+        </div>
+        <div class="rec-pill fu"><div class="pi">📰</div><div><p>India Today Feature</p><span>Aspiring Youth of India — National Recognition</span></div></div>
+        <div class="rec-pill fu"><div class="pi">🌍</div><div><p>JCI India Leadership</p><span>Outstanding President Award</span></div></div>
+        <div class="rec-pill fu"><div class="pi">🏛️</div><div><p>Gorakhpur Community Leader</p><span>President · Coaching Association of Gorakhpur</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+  GALLERY
+════════════════════════════════════════════ -->
+<section id="gallery">
+  <div class="section-wrap">
+    <div class="sec-hd">
+      <div class="sec-eye">Gallery</div>
+      <h2 class="sec-title">In the Field</h2>
+      <p class="sec-sub">Training sessions, keynotes, award ceremonies, and corporate workshops.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gal-img tall fu">
+        <div class="gal-img-inner">
+          <img src="./assets/image10.jpeg" alt="Keynote Speaking" onerror="this.style.background='#dbeafe'"/>
+          <div class="gal-label">Award ceremonies</div>
+        </div>
+      </div>
+      <div class="gal-img fu">
+        <div class="gal-img-inner">
+          <img src="./assets/image2.jpeg" alt="Corporate Workshop" onerror="this.style.background='#e0f2fe'"/>
+          <div class="gal-label">Corporate Workshop</div>
+        </div>
+      </div>
+      <div class="gal-img fu">
+        <div class="gal-img-inner">
+          <img src="./assets/image3.jpeg" alt="Award Ceremony" onerror="this.style.background='#fef3c7'"/>
+        </div>
+      </div>
+      <div class="gal-img fu">
+        <div class="gal-img-inner">
+          <img src="./assets/image6.jpeg" alt="Award Ceremony" onerror="this.style.background='#fef3c7'"/>
+        </div>
+      </div>
+      <div class="gal-img fu">
+        <div class="gal-img-inner">
+          <img src="./assets/image7.jpeg" alt="Award Ceremony" onerror="this.style.background='#fef3c7'"/>
+        </div>
+      </div>
+      <div class="gal-img fu">
+        <div class="gal-img-inner">
+          <img src="./assets/image8.jpeg" alt="Award Ceremony" onerror="this.style.background='#fef3c7'"/>
+        </div>
+      </div>
+      <div class="gal-img fu">
+        <div class="gal-img-inner">
+          <img src="./assets/image9.jpeg" alt="Award Ceremony" onerror="this.style.background='#fef3c7'"/>
+        </div>
+      </div>
+      <div class="gal-img fu">
+        <div class="gal-img-inner">
+          <img src="./assets/image11.jpeg" alt="Award Ceremony" onerror="this.style.background='#fef3c7'"/>
+        </div>
+      </div>
+      <div class="gal-img fu">
+        <div class="gal-img-inner">
+          <img src="./assets/image12.jpeg" alt="Award Ceremony" onerror="this.style.background='#fef3c7'"/>
+        </div>
+      </div>
+       <div class="gal-img fu">
+        <div class="gal-img-inner">
+          <img src="./assets/image5.jpeg" alt="Award Ceremony" onerror="this.style.background='#fef3c7'"/>
+        </div>
+      </div>
+      <div class="gal-img fu">
+        <div class="gal-img-inner">
+          <img src="./assets/iamge4.jpeg" alt="Award Ceremony" onerror="this.style.background='#fef3c7'"/>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+  TESTIMONIALS
+════════════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="section-wrap">
+    <div class="sec-hd">
+      <div class="sec-eye">Testimonials</div>
+      <h2 class="sec-title">What Leaders Say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fu">
+        <div class="testi-qm">"</div>
+        <p class="testi-txt">Puneet's communication training transformed our entire sales team's performance. Within 90 days we saw measurable improvement in client conversion and team confidence. Highly recommend for any organization serious about growth.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:rgba(26,50,118,.15);color:var(--blue)">RS</div>
+          <div><div class="testi-name">Rajesh Sharma</div><div class="testi-role">HR Director · Manufacturing Sector</div></div>
+          <div class="testi-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="testi-card fu">
+        <div class="testi-qm">"</div>
+        <p class="testi-txt">I failed 6 interviews before joining SKAE. After Puneet sir's training, I cracked SBI PO and SSC CGL in the same year. He doesn't just teach English — he teaches confidence, presence, and how to think on your feet.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:rgba(13,148,136,.15);color:var(--teal)">PS</div>
+          <div><div class="testi-name">Priya Singh</div><div class="testi-role">SBI PO & SSC CGL Qualifier · SKAE Alumni</div></div>
+          <div class="testi-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="testi-card fu">
+        <div class="testi-qm">"</div>
+        <p class="testi-txt">We invited Puneet for our annual leadership conclave. The energy, the content, the audience engagement — all world class. He held 400 people in the palm of his hand for 3 hours. Exceptional speaker and trainer.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:rgba(201,168,76,.15);color:#8B6914">AV</div>
+          <div><div class="testi-name">Amit Verma</div><div class="testi-role">Director · Corporate Group · Lucknow</div></div>
+          <div class="testi-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="testi-card fu">
+        <div class="testi-qm">"</div>
+        <p class="testi-txt">Puneet sir's personality development session for our final-year students was exceptional. The energy in the room was electric. Our campus placement rate improved significantly that year. We invite him back every year.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:rgba(76,29,149,.15);color:var(--purple)">MT</div>
+          <div><div class="testi-name">Dr. Meena Tripathi</div><div class="testi-role">Principal · Engineering College · UP</div></div>
+          <div class="testi-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+  BOOKING
+════════════════════════════════════════════ -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="sec-eye">Work With Puneet</div>
+    <h2 class="sec-title">Let's Create Impact Together</h2>
+    <p class="sec-sub">Whether it's a corporate training, keynote, or leadership workshop — bring Puneet Agarwal to your organization.</p>
+    <div class="bk-pills">
+      <span class="bk-pill">🏢 Corporate Training</span>
+      <span class="bk-pill">🎤 Keynote Speaking</span>
+      <span class="bk-pill">👥 Leadership Workshop</span>
+      <span class="bk-pill">🎓 College Seminar</span>
+      <span class="bk-pill">🌐 Guest Session</span>
+    </div>
+    <div class="bk-btns">
+      <a href="#contact" class="btn btn-orange">Book a Training →</a>
+      <a href="https://wa.me/918726439999" target="_blank" class="btn btn-ghost" style="color:var(--white);border-color:rgba(255,255,255,.3)">💬 WhatsApp Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+  CONTACT
+════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="contact-lbl">Get In Touch</div>
+        <h2 class="contact-title">Ready to Transform<br>Your Team?</h2>
+        <p class="contact-desc">Reach out directly for training inquiries, speaking invitations, or partnership opportunities. Puneet personally responds to every inquiry.</p>
+        <div class="cd-list">
+          <div class="cd-item"><div class="cd-ico">📧</div><div><label>Email</label><a href="mailto:puneet@skae.in">puneet@skae.in</a></div></div>
+          <div class="cd-item"><div class="cd-ico">📞</div><div><label>Phone / WhatsApp</label><a href="tel:+918726439999">+91 87264 39999</a></div></div>
+          <div class="cd-item"><div class="cd-ico">🌐</div><div><label>GOD Space Platform</label><a href="https://www.godspace.co" target="_blank">www.godspace.co</a></div></div>
+          <div class="cd-item"><div class="cd-ico">📍</div><div><label>Based In</label><span>Gorakhpur, Uttar Pradesh, India</span></div></div>
+        </div>
+        <div class="soc-row">
+          <a href="https://www.instagram.com/puneet.transforms" target="_blank" class="soc-btn">📸 @puneet.transforms</a>
+          <a href="https://wa.me/918726439999" target="_blank" class="soc-btn">💬 WhatsApp</a>
+          <a href="#" class="soc-btn">in LinkedIn</a>
+        </div>
+      </div>
+      <div class="form-card fu">
+        <h3>Send an Inquiry</h3>
+        <div class="form-row2">
+          <div class="fg"><label>Your Name</label><input type="text" placeholder="Full name"/></div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="you@company.com"/></div>
+        </div>
+        <div class="form-row2">
+          <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+91 00000 00000"/></div>
+          <div class="fg"><label>Organization</label><input type="text" placeholder="Company / College name"/></div>
+        </div>
+        <div class="fg">
+          <label>Training Type</label>
+          <select><option value="">Select what you need...</option><option>Corporate Training</option><option>Keynote Speaking</option><option>Leadership Workshop</option><option>College Seminar</option><option>Guest Session</option><option>GOD Space Partnership</option><option>Other</option></select>
+        </div>
+        <div class="fg"><label>Message</label><textarea placeholder="Tell Puneet about your organization and what you're looking for..."></textarea></div>
+        <button class="btn btn-primary form-submit" onclick="handleSubmit(event)">Send Inquiry →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+  FOOTER
+════════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="footer-wrap">
+    <div class="footer-top">
+      <div>
+        <div class="f-logo">Puneet <span>Agarwal</span></div>
+        <p class="f-desc">Founder · Corporate Trainer · Public Speaker · Bhagavad Geeta Educator. 18+ years transforming individuals and organizations across India.</p>
+        <div class="f-pills">
+          <a href="#brands" class="f-pill">SKAE</a>
+          <a href="#brands" class="f-pill">1Dayers</a>
+          <a href="https://godspace.co" target="_blank" class="f-pill">GOD Space</a>
+        </div>
+      </div>
+      <div class="fc"><h4>Navigate</h4><ul>
+        <li><a href="#about">About Puneet</a></li>
+        <li><a href="#brands">Three Brands</a></li>
+        <li><a href="#training">Corporate Training</a></li>
+        <li><a href="#speaking">Speaking Topics</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul></div>
+      <div class="fc"><h4>Training</h4><ul>
+        <li><a href="#training">Leadership Development</a></li>
+        <li><a href="#training">Communication Skills</a></li>
+        <li><a href="#training">Sales Excellence</a></li>
+        <li><a href="#training">Public Speaking</a></li>
+        <li><a href="#training">Team Building</a></li>
+        <li><a href="#training">AI for Productivity</a></li>
+      </ul></div>
+      <div class="fc"><h4>Connect</h4><ul>
+        <li><a href="mailto:puneet@skae.in">📧 puneet@skae.in</a></li>
+        <li><a href="tel:+918726439999">📞 +91 87264 39999</a></li>
+        <li><a href="https://www.godspace.co" target="_blank">🌐 godspace.co</a></li>
+        <li><a href="https://www.instagram.com/puneet.transforms" target="_blank">📸 @puneet.transforms</a></li>
+        <li><a href="https://wa.me/918726439999" target="_blank">💬 WhatsApp</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <strong>Puneet Agarwal</strong>. All rights reserved.</p>
+      <p class="f-tagline">Designed for impact. Built for transformation.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a class="wa-float" href="https://wa.me/918726439999?text=Hello%20Puneet%20sir%2C%20I%20want%20to%20enquire%20about%20your%20training%20programs." target="_blank" aria-label="WhatsApp">
+  <div class="wa-pulse"></div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60),{passive:true});
+
+// Active nav link highlight
+const sections=['about','brands','training','speaking','awards','contact'];
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&scrollY>=el.offsetTop-100)cur=id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+},{passive:true});
+
+// Fade-up IntersectionObserver
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}});
+},{threshold:0.12});
+document.querySelectorAll('.fu').forEach(el=>io.observe(el));
+
+// Counter animation
+function animateCount(el){
+  const target=+el.dataset.target;
+  const suffix=el.dataset.suffix||'';
+  const dur=1800;const start=performance.now();
+  const isK=target>=1000;
+  function fmt(n){return isK?(n>=10000?Math.round(n/1000)+'K':(n/1000).toFixed(1)+'K'):Math.round(n).toString()}
+  (function step(now){
+    const p=Math.min((now-start)/dur,1);
+    const ease=1-Math.pow(1-p,3);
+    el.textContent=fmt(target*ease)+suffix;
+    if(p<1)requestAnimationFrame(step);
+  })(start);
+}
+
+// Form submit
+function handleSubmit(e){
+  e.preventDefault();const b=e.target;
+  b.textContent='✓ Inquiry Sent!';b.style.background='#16a34a';
+  setTimeout(()=>{b.textContent='Send Inquiry →';b.style.background='';},3500);
+}
+
+// Booking pills
+document.querySelectorAll('.bk-pill').forEach(p=>{
+  p.addEventListener('click',function(){
+    document.querySelectorAll('.bk-pill').forEach(x=>x.style.cssText='');
+    this.style.cssText='border-color:var(--orange);color:var(--orange);background:rgba(232,93,4,.12)';
+  });
+});
+</script>
+</body>
+</html>
